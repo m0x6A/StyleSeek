@@ -1,0 +1,41 @@
+{
+  "env": {
+    "node": true,
+    "es2021": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2021
+  },
+  "extends": ["eslint:recommended"],
+  "plugins": ["jest"],
+  "overrides": [
+    {
+      "files": ["**/__tests__/**/*.js", "**/*.test.js"],
+      "env": { "jest/globals": true },
+      "extends": ["plugin:jest/recommended"],
+      "rules": {
+        "jest/no-disabled-tests":     "warn",
+        "jest/no-focused-tests":      "error",
+        "jest/no-identical-title":    "error",
+        "jest/prefer-to-have-length": "warn",
+        "jest/valid-expect":          "error",
+        "jest/expect-expect":         "error",
+        "jest/no-standalone-expect": ["error", {
+          "additionalTestBlockFunctions": ["given", "when", "then", "and", "but"]
+        }]
+      }
+    }
+  ],
+  "rules": {
+    "strict":            ["error", "global"],
+    "no-unused-vars":   ["error", { "argsIgnorePattern": "^_" }],
+    "no-var":            "error",
+    "prefer-const":      "error",
+    "eqeqeq":            "error",
+    "no-eval":           "error",
+    "no-implied-eval":   "error",
+    "no-console":        "warn",
+    "curly":             "error",
+    "dot-notation":      "error"
+  }
+}

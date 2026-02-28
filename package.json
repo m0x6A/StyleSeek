@@ -1,0 +1,15 @@
+{
+  "name": "styleseek",
+  "version": "1.0.0",
+  "description": "StyleSeek – Apparel & Accessories Analyzer",
+  "private": true,
+  "scripts": {
+    "test":          "npm run test:api && npm run test:e2e",
+    "test:api":      "npm test      --prefix api",
+    "test:coverage": "npm run test:coverage --prefix api",
+    "test:bdd":      "npm run test:bdd --prefix api",
+    "test:unit":     "npm run test:unit --prefix api",
+    "test:e2e":      "npm test      --prefix e2e",
+    "lint":          "npm run lint  --prefix api"
+  }
+}

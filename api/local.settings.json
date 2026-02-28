@@ -1,0 +1,9 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AZURE_VISION_ENDPOINT": "https://<your-vision-resource>.cognitiveservices.azure.com/",
+    "AZURE_VISION_KEY": "<your-vision-key>"
+  }
+}

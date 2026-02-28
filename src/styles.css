@@ -3,6 +3,12 @@
    Global Styles
    ============================================================ */
 
+/* Reinforce the HTML hidden attribute — prevents display:flex/grid classes
+   from overriding it (required per HTML5 spec recommendation). */
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --color-primary: #7c3aed;
   --color-primary-dark: #5b21b6;

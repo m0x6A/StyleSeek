@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StyleSeek – Apparel &amp; Accessories Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">👗</span>
+          <span class="logo-text">StyleSeek</span>
+        </div>
+        <p class="tagline">Identify any clothing or accessory and find where to buy it</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Upload Section -->
+      <section class="upload-section" id="uploadSection">
+        <div
+          class="drop-zone"
+          id="dropZone"
+          role="button"
+          tabindex="0"
+          aria-label="Upload or drag and drop an image of clothing or accessories"
+        >
+          <div class="drop-zone-content">
+            <span class="drop-icon" aria-hidden="true">📸</span>
+            <h2>Upload a photo</h2>
+            <p>Drag &amp; drop an image here, or click to browse</p>
+            <p class="supported-formats">Supports JPG, PNG, WEBP (max 4 MB)</p>
+            <button class="btn btn-primary" id="browseBtn" type="button">Choose Photo</button>
+          </div>
+          <input
+            type="file"
+            id="fileInput"
+            accept="image/jpeg,image/png,image/webp"
+            aria-hidden="true"
+            tabindex="-1"
+          />
+        </div>
+
+        <div class="camera-section">
+          <p class="or-divider"><span>or</span></p>
+          <button class="btn btn-secondary" id="cameraBtn" type="button">
+            📷 Take a Photo
+          </button>
+          <video id="cameraPreview" autoplay playsinline aria-label="Camera preview" hidden></video>
+          <canvas id="cameraCanvas" hidden aria-hidden="true"></canvas>
+          <button class="btn btn-primary" id="captureBtn" type="button" hidden>
+            📸 Capture
+          </button>
+          <button class="btn btn-secondary" id="cancelCameraBtn" type="button" hidden>
+            Cancel
+          </button>
+        </div>
+      </section>
+
+      <!-- Preview Section -->
+      <section class="preview-section" id="previewSection" hidden>
+        <div class="preview-card">
+          <img id="previewImage" src="" alt="Uploaded clothing or accessory" class="preview-img" />
+          <div class="preview-actions">
+            <button class="btn btn-primary" id="analyzeBtn" type="button">
+              🔍 Analyze
+            </button>
+            <button class="btn btn-secondary" id="resetBtn" type="button">
+              🔄 Start Over
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading Section -->
+      <section class="loading-section" id="loadingSection" hidden aria-live="polite" aria-label="Analyzing image">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Analyzing your item…</p>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section" id="resultsSection" hidden aria-live="polite">
+        <div class="results-header">
+          <h2>Analysis Results</h2>
+          <button class="btn btn-secondary btn-sm" id="newAnalysisBtn" type="button">
+            🔄 Analyze Another
+          </button>
+        </div>
+
+        <!-- Identified Item -->
+        <div class="result-card" id="identifiedItem">
+          <h3>Identified Item</h3>
+          <div id="itemDetails" class="item-details"></div>
+        </div>
+
+        <!-- Tags / Features -->
+        <div class="result-card" id="tagsCard">
+          <h3>Features &amp; Attributes</h3>
+          <div id="tagsList" class="tags-list"></div>
+        </div>
+
+        <!-- Colors -->
+        <div class="result-card" id="colorsCard">
+          <h3>Color Palette</h3>
+          <div id="colorsList" class="colors-list"></div>
+        </div>
+
+        <!-- Where to Buy -->
+        <div class="result-card" id="whereToBuy">
+          <h3>Where to Buy</h3>
+          <p class="where-to-buy-desc">Shop this item at popular retailers:</p>
+          <div id="shoppingLinks" class="shopping-links"></div>
+        </div>
+      </section>
+
+      <!-- Error Section -->
+      <section class="error-section" id="errorSection" hidden aria-live="assertive">
+        <div class="error-card">
+          <span class="error-icon" aria-hidden="true">⚠️</span>
+          <p id="errorMessage">Something went wrong. Please try again.</p>
+          <button class="btn btn-primary" id="errorRetryBtn" type="button">Try Again</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by <strong>Azure AI Vision</strong> &amp; <strong>Azure Static Web Apps</strong></p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
